@@ -1,0 +1,48 @@
+
+/* ── Syntax highlighting: contrast fixes ──────────────────────────────────────
+ *
+ * mdBook ships its own highlight.js stylesheets and this theme does not replace
+ * them. For the navy and coal themes that is "Tomorrow Night", on a code
+ * background of #1d1f21. Three of its colours are under WCAG AA (4.5:1) there:
+ *
+ *   keys, attributes, tags, variables   #cc6666   4.46:1
+ *   diff additions                      #718c00   4.29:1
+ *   diff deletions                      #c82829   2.98:1
+ *
+ * Each replacement keeps the hue and saturation and raises lightness only, to
+ * the first step that clears 5:1, so the palette still reads as Tomorrow Night:
+ *
+ *   #d17575   5.13:1
+ *   #7d9b00   5.16:1
+ *   #e16a6b   5.10:1
+ *
+ * The selector lists are mdBook's own, each prefixed with the theme class. That
+ * keeps every rule exactly one class more specific than the rule it replaces,
+ * and leaves the light, rust and ayu themes alone (they load other stylesheets).
+ * If mdBook changes its highlight stylesheet, re-measure: the numbers above are
+ * for the stylesheet mdBook 0.5.2 ships. */
+
+/* Tomorrow Red */
+:is(.navy, .coal) .hljs-variable,
+:is(.navy, .coal) .hljs-attribute,
+:is(.navy, .coal) .hljs-attr,
+:is(.navy, .coal) .hljs-tag,
+:is(.navy, .coal) .hljs-regexp,
+:is(.navy, .coal) .ruby .hljs-constant,
+:is(.navy, .coal) .xml .hljs-tag .hljs-title,
+:is(.navy, .coal) .xml .hljs-pi,
+:is(.navy, .coal) .xml .hljs-doctype,
+:is(.navy, .coal) .html .hljs-doctype,
+:is(.navy, .coal) .css .hljs-id,
+:is(.navy, .coal) .css .hljs-class,
+:is(.navy, .coal) .css .hljs-pseudo {
+  color: #d17575;
+}
+
+:is(.navy, .coal) .hljs-addition {
+  color: #7d9b00;
+}
+
+:is(.navy, .coal) .hljs-deletion {
+  color: #e16a6b;
+}
