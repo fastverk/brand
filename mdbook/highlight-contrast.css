@@ -46,3 +46,24 @@
 :is(.navy, .coal) .hljs-deletion {
   color: #e16a6b;
 }
+
+/* ── Links on raised surfaces ─────────────────────────────────────────────────
+ *
+ * Not syntax highlighting, but the same kind of fix, so it lives here. Links
+ * take the accent, #B5781A. That is 4.88:1 on the page (#15161A) and drops
+ * under AA on the two surfaces that are lighter than the page:
+ *
+ *   a link whose text is inline code, on #1d1f21   4.46:1
+ *   a link in a table header, on #23262d           4.09:1
+ *
+ * On those two the link takes the strong accent, #C9852B, instead: 5.41:1 and
+ * 4.96:1. It is the palette's own second amber, so nothing off-palette is
+ * introduced, and the fallback is only for a brando that renames the variable.
+ *
+ * mdBook colours all three cases with one rule (`.content a:link, a:visited,
+ * a > .hljs`); each selector below is more specific than the part it replaces. */
+:is(.navy, .coal) a > .hljs,
+:is(.navy, .coal) .content th a:link,
+:is(.navy, .coal) .content th a:visited {
+  color: var(--brand-accent-strong, #C9852B);
+}
