@@ -120,6 +120,38 @@ because fastverk failed it — `light:on_accent/accent (#ECE7DA on #C9852B) is
 The light skin's accent is now `#96560D` (4.68:1 on cream), so there is no longer
 a reason to leave the canonical brand ungated.
 
+## Using brand from another module
+
+```starlark
+bazel_dep(name = "brand", version = "0.4.0")
+```
+
+Since 0.4.0 the mdBook theme (`@brand//mdbook:theme`) and the skin (`//skins`)
+are generated when the consumer builds, not shipped as static files. Two things
+that this repo sets for itself do not carry over to a module that depends on it,
+so the consumer sets them in its own `MODULE.bazel`:
+
+1. **Python 3.12 as the default toolchain.** The generators' wheels are locked
+   for 3.12, and Bazel ignores `is_default` from any module but the root.
+   Without it, analysis fails with `No matching wheel for current
+   configuration's Python version`.
+
+   ```starlark
+   bazel_dep(name = "rules_python", version = "1.7.0")
+
+   python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+   python.toolchain(is_default = True, python_version = "3.12")
+   ```
+
+2. **A C++ toolchain**, because the skin is encoded with a `protoc` built from
+   source. A machine with a host compiler already has one. A builder without
+   one (the fastverk remote workers) needs a hermetic toolchain registered by
+   the consumer: copy the `hermetic_cc_toolchain` stanzas from this repo's
+   `MODULE.bazel` without `dev_dependency`, and the `build:linux` and
+   `build:macos` lines from its `.bazelrc`.
+
+`fastverk/docs` is the worked example.
+
 ## Skin (`skins/`)
 
 The brand identity is also published as a **meridian skin** — a
