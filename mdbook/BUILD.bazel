@@ -10,6 +10,7 @@ deps), so any repo can consume it as its theme dir; pair with book.toml:
     additional-css = ["theme/css/custom.css"]
 """
 
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@brando//:defs.bzl", "brand_mdbook_theme")
 
 package(default_visibility = ["//visibility:public"])
@@ -86,4 +87,14 @@ genrule(
 filegroup(
     name = "theme",
     srcs = [":theme_files"],
+)
+
+# The build runner tests the packages a change touches (`bazel test //mdbook:all`
+# for a change here), and `bazel test` exits 4 when a pattern matches no test
+# target. This passes when the theme assembles, including the unexpected-file
+# guard above. build_test is a Starlark test rule plus a genrule: it needs no
+# sh_test and no C++ toolchain.
+build_test(
+    name = "theme_test",
+    targets = [":theme"],
 )

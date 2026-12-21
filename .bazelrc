@@ -36,6 +36,13 @@ common --action_env=HOME
 build --action_env=TECTONIC_CACHE_DIR=/tmp/tectonic-cache
 build --action_env=XDG_CACHE_HOME=/tmp/xdg-cache
 
+# Match the worker platform advertised by the Boston build pool, as fastverk/site
+# and fastverk/docs do. Without an `rbe` config the build runner falls back to a
+# default platform that no worker advertises, and every remote action fails with
+# "No workers exist".
+build:rbe --remote_default_exec_properties=OSFamily=linux
+build:rbe --remote_default_exec_properties=container-image=docker://394050190195.dkr.ecr.us-east-1.amazonaws.com/tbzl-rbe-worker:act-22.04-libtinfo5-py3
+
 test --test_output=errors
 test --test_summary=terse
 
