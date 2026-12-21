@@ -123,7 +123,7 @@ a reason to leave the canonical brand ungated.
 ## Using brand from another module
 
 ```starlark
-bazel_dep(name = "brand", version = "0.4.0")
+bazel_dep(name = "brand", version = "0.4.1")
 ```
 
 Since 0.4.0 the mdBook theme (`@brand//mdbook:theme`) and the skin (`//skins`)
